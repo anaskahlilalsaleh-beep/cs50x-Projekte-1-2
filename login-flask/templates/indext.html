@@ -1,0 +1,12 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+    <h1>Login</h1>
+    {% if name %}
+        Your logged in as {{ name }} <a href='/logout'>Log out</a>
+        {% else %}
+            your are not logged in <a href='/login'>Log in</a>
+    {% endif %}
+{% endblock %}
+
+

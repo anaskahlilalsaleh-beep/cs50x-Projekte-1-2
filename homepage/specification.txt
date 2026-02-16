@@ -1,0 +1,26 @@
+**JavaScript:
+Some pages are not yet complete, and I have written JavaScript code to inform the use.
+
+**Bootstrap:
+I used the top button menu, and some color-coded features and button properties.
+
+**html:
+<html lang="en">
+<head>
+<script>
+<link>
+<title>
+<body>
+<div>
+<h2>
+<ul>
+<li>
+<a>
+<p>
+
+**CSS:
+color
+background-color
+font-family: impact
+text-align
+justify-content

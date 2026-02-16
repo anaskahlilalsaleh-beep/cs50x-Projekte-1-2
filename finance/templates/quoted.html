@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Company Stock
+{% endblock %}
+
+{% block main %}
+    <form action="/quoted" method="post">
+        <div class="mb-3">
+            <h1>{{ symbol }}</h1>
+        </div>
+        <div class="mb-3">
+            name : {{ companyname }}
+        </div>
+        <div class="mb-3">
+            Price : {{ latestPrice | usd }}
+        </div>
+    </form>
+{% endblock %}

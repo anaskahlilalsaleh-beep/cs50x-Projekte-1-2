@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    History
+{% endblock %}
+
+{% block main %}
+    <h3>your wallet: {{ c | usd }}</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Company</th>
+                <th scope="col">Owned stocks</th>
+                <th scope="col">Price</th>
+                <th scope="col">Price</th>
+                <th scope="col">Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for history in histories %}
+                <tr>
+                    <td>#</td>
+                    <td>{{ history['symbol'] }}</td>
+                    <td>{{ history['stocks'] }}</td>
+                    <td>{{ history['price'] | usd  }}</td>
+                    <td>{{ history['status'] }}</td>
+                    <td>{{ history['time'] }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

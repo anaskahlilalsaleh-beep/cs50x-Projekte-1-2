@@ -1,0 +1,8 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+    <form action='/login' method='post'>
+        <input name='name' placeholder='Name' autocomplete='off'  autofocus type='text'>
+        <button type='submit'>Log in</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Buy Stocks
+{% endblock %}
+
+{% block main %}
+    <form action="/buy" method="post">
+        <div class="mb-3">
+            <h1>Your purchase was completed successfully</h1>
+            <h2>{{ symbol }}</h2>
+        </div>
+        <div class="mb-3">
+            name : {{ companyname }}
+        </div>
+        <div class="mb-3">
+            Current stock price : {{ currentprice | usd }}
+        </div>
+        <div class="mb-3">
+            Stocks : {{ stocks }}
+        </div>
+        <div class="mb-3">
+            Price : {{ latestPrice | usd }}
+        </div>
+    </form>
+{% endblock %}

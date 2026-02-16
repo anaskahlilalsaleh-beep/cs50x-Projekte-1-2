@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Profile
+{% endblock %}
+
+{% block main %}
+    <h1>Hello, {{ username }}</h1>
+    <!-- <h2>Profile</h2> -->
+    <h3>your wallet: {{ c | usd }}</h3>
+    <h3>Total amount: {{ totalamount | usd }}</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Company</th>
+                <th scope="col">Current stock price</th>
+                <th scope="col">Owned stocks</th>
+                <th scope="col">Total amount</th>
+                <th scope="col">Net amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for company in companies %}
+                <tr>
+                    <td>#</td>
+                    <td>{{ company['symbol'] }}</td>
+                    <td>{{ company['price'] | usd }}</td>
+                    <td>{{ company['total_stocks'] }}</td>
+                    <td>{{ company['total'] | usd }}</td>
+                    <td>{{ (company['total'] - company['total_oprice']) | usd }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
+
+
+
+

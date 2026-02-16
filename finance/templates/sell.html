@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Profile
+{% endblock %}
+
+{% block main %}
+    <h1>Hello, {{ username }}</h1>
+    <!-- <h2>Profile</h2> -->
+    <h3>your wallet: {{ c }}</h3>
+    <h3>Total amount: {{ totalamount | usd }}</h3>
+    <table  class="table table-sm">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Company</th>
+                <th scope="col">Current stock price</th>
+                <th scope="col">Owned stocks</th>
+                <th scope="col">Total amount</th>
+                <th scope="col">Net amount</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for company in companies %}
+                <tr>
+                    <td>#</td>
+                    <td>{{ company['symbol'] }}</td>
+                    <td>{{ company['price'] }}</td>
+                    <td>{{ company['total_stocks'] }}</td>
+                    <td>{{ company['total'] | usd }}</td>
+                    <td>{{ (company['total'] - company['total_oprice']) | usd }}</td>
+                    <!-- <form action='/sell' method="post">
+                        <td><input autocomplate='off' placeholder='Amount' min='1' name="shares" type="number"></td>
+                        <td><input name="id" type="hidden" value='{{ company["id"] }}'></td>
+                        <td><button class="btn btn-danger" type="submit">SELL</button></td>
+                    </form> -->
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <form action='/sell' method="post">
+        <select name='symbol'>
+            <option disabled selected value=''>Choose symbol</option>
+            {% for company in companies %}
+                <option value='{{ company["symbol"] }}' name="symbol">{{ company['symbol'] }}</option>
+            {% endfor %}
+        </select>
+        <td><input autocomplate='off' placeholder='Amount' min='1' name="shares" type="number"></td>
+        <td><button class="btn btn-danger" type="submit">SELL</button></td>
+    </form>
+{% endblock %}
+
+<!-- JavaScript for handling winning and losing transactions::
+<table class="table-primary">...</table>
+<table class="table-secondary">...</table>
+<table class="table-success">...</table>
+<table class="table-danger">...</table>
+<table class="table-warning">...</table>
+<table class="table-info">...</table>
+<table class="table-light">...</table>
+<table class="table-dark">...</table>
+
+
+<tr class="table-primary">...</tr>
+<tr class="table-secondary">...</tr>
+<tr class="table-success">...</tr>
+<tr class="table-danger">...</tr>
+<tr class="table-warning">...</tr>
+<tr class="table-info">...</tr>
+<tr class="table-light">...</tr>
+<tr class="table-dark">...</tr>
+
+
+<tr>
+  <td class="table-primary">...</td>
+  <td class="table-secondary">...</td>
+  <td class="table-success">...</td>
+  <td class="table-danger">...</td>
+  <td class="table-warning">...</td>
+  <td class="table-info">...</td>
+  <td class="table-light">...</td>
+  <td class="table-dark">...</td>
+</tr> -->
